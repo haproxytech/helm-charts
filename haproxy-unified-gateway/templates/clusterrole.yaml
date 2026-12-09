@@ -149,12 +149,22 @@ rules:
       - huggates
       - hugconfs
       - backends
+      - frontends
+      - frontendpolicies
       - globals
       - defaults
     verbs:
       - get
       - list
       - watch
+  - apiGroups:
+      - gate.v3.haproxy.org
+    resources:
+      - frontendpolicies/status
+    verbs:
+      - get
+      - update
+      - patch
   # Required for kube-rbac metrics auth (TokenReview + SubjectAccessReview)
   - apiGroups:
       - authentication.k8s.io

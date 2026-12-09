@@ -384,6 +384,10 @@ hugconf:
   #   kind: Defaults
   #   name: haproxytech
   #   namespace: haproxy-unified-gateway
+  # -- FrontendPolicy reference (name, optional namespace)
+  frontendPolicyRef: {}
+  #   name: tuning
+  #   namespace: haproxy-unified-gateway
 
 # -- CRD Job configuration
 crdjob:

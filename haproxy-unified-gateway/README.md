@@ -394,7 +394,7 @@ To also scrape the controller `metrics` endpoint with a PodMonitor, use `metrics
 
 ### Configuring HugConf
 
-The chart creates a HugConf custom resource for controller configuration (a `post-install` / `pre-upgrade` hook that runs after the CRD job) and passes it to the controller as `--hugconf-crd=<namespace>/<hugconf.name>`. You can customize logging, and optionally reference Global and Defaults custom resources:
+The chart creates a HugConf custom resource for controller configuration (a `post-install` / `pre-upgrade` hook that runs after the CRD job) and passes it to the controller as `--hugconf-crd=<namespace>/<hugconf.name>`. You can customize logging, and optionally reference Global, Defaults and FrontendPolicy custom resources:
 
 ```yaml
 hugconf:
@@ -415,9 +415,13 @@ hugconf:
     group: gate.v3.haproxy.org
     kind: Defaults
     name: haproxytech
+  # Reference a FrontendPolicy CR for physical frontend customization
+  frontendPolicyRef:
+    name: tuning
+    namespace: haproxy-unified-gateway
 ```
 
-The Global and Defaults CRDs are automatically installed by the CRD job. When a `globalRef` or `defaultsRef` is set, the controller uses the referenced CR to configure the HAProxy global/defaults sections. When removed, built-in defaults are restored. The fields, log categories and levels are described in the official [HugConf](https://www.haproxy.com/documentation/haproxy-unified-gateway/configuration-reference/hugconf-crd/), [Global](https://www.haproxy.com/documentation/haproxy-unified-gateway/configuration-reference/global-crd/) and [Defaults](https://www.haproxy.com/documentation/haproxy-unified-gateway/configuration-reference/defaults-crd/) references.
+The Global, Defaults, Frontend and FrontendPolicy CRDs are automatically installed by the CRD job. When a `globalRef`, `defaultsRef` or `frontendPolicyRef` is set, the controller uses the referenced CR to configure the corresponding HAProxy sections. When removed, built-in defaults are restored. The fields, log categories and levels are described in the official [HugConf](https://www.haproxy.com/documentation/haproxy-unified-gateway/configuration-reference/hugconf-crd/), [Global](https://www.haproxy.com/documentation/haproxy-unified-gateway/configuration-reference/global-crd/) and [Defaults](https://www.haproxy.com/documentation/haproxy-unified-gateway/configuration-reference/defaults-crd/) references.
 
 To manage the HugConf yourself, set `hugconf.create=false` and point `controller.hugconfCrd` at it (`namespace/name`); with both unset the controller gets no `--hugconf-crd` flag.
 
@@ -746,6 +750,7 @@ helm show values haproxytech/haproxy-unified-gateway
 | `hugconf.logging.defaultLevel` | Default log level. | `Info` |
 | `hugconf.logging.categoryLevelList` | Per-category log levels (`k8s` and `batch` at `Error`). | see `values.yaml` |
 | `hugconf.globalRef` / `hugconf.defaultsRef` | References to Global / Defaults custom resources, see [Configuring HugConf](#configuring-hugconf). | `{}` |
+| `hugconf.frontendPolicyRef` | Reference to the FrontendPolicy custom resource (`name`, optional `namespace`), see [Configuring HugConf](#configuring-hugconf). | `{}` |
 
 ### CRD and Gateway API jobs
 
