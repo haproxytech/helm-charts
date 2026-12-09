@@ -226,6 +226,27 @@ test_hugconf_cleanup() {
     else
         log_fail "$label"
     fi
+
+    # frontendPolicyRef should be omitted by default and rendered when set
+    label="$chart: HugConf omits frontendPolicyRef by default"
+    output=$(helm template test-release "$REPO_ROOT/$chart" -s templates/controller-hugconf.yaml 2>&1)
+    if echo "$output" | grep -q 'frontendPolicyRef:'; then
+        log_fail "$label"
+    else
+        log_pass "$label"
+    fi
+
+    label="$chart: HugConf renders frontendPolicyRef when set"
+    output=$(helm template test-release "$REPO_ROOT/$chart" -s templates/controller-hugconf.yaml \
+        --set hugconf.frontendPolicyRef.name=tuning \
+        --set hugconf.frontendPolicyRef.namespace=platform 2>&1)
+    if echo "$output" | grep -q 'frontendPolicyRef:' && \
+       echo "$output" | grep -q 'name: tuning' && \
+       echo "$output" | grep -q 'namespace: platform'; then
+        log_pass "$label"
+    else
+        log_fail "$label"
+    fi
 }
 
 # 7. Verify controller metrics port and metricsAuth flag render correctly
@@ -271,6 +292,16 @@ test_metrics_port() {
     if echo "$output" | grep -qE '^\s+- ingresses$' && \
        echo "$output" | grep -qE '^\s+- ingressclasses$' && \
        echo "$output" | grep -qE '^\s+- ingresses/status$'; then
+        log_pass "$label"
+    else
+        log_fail "$label"
+    fi
+
+    # Verify the ClusterRole covers Frontend and FrontendPolicy CRs and status
+    label="$chart: ClusterRole grants frontends, frontendpolicies and frontendpolicies/status"
+    if echo "$output" | grep -qE '^\s+- frontends$' && \
+       echo "$output" | grep -qE '^\s+- frontendpolicies$' && \
+       echo "$output" | grep -qE '^\s+- frontendpolicies/status$'; then
         log_pass "$label"
     else
         log_fail "$label"

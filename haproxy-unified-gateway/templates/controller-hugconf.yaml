@@ -42,4 +42,8 @@ spec:
   defaultsRef:
     {{- toYaml . | nindent 4 }}
   {{- end }}
+  {{- with .Values.hugconf.frontendPolicyRef }}
+  frontendPolicyRef:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 {{- end }}
