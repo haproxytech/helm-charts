@@ -2338,6 +2338,37 @@ entries:
   kubernetes-ingress:
   - annotations:
       artifacthub.io/category: networking
+      artifacthub.io/changes: '- Use Ingress Controller 3.4.3 version for base image'
+      artifacthub.io/images: |
+        - name: controller
+          image: docker.io/haproxytech/kubernetes-ingress:3.4.3
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: support
+          url: https://github.com/haproxytech/helm-charts/issues
+    apiVersion: v2
+    appVersion: 3.4.3
+    created: "2026-12-09T15:41:45.130632315Z"
+    description: A Helm chart for HAProxy Kubernetes Ingress Controller
+    digest: a93b4e2fc8202d4c8c72abda53ecc37076f244f7ad153bbdd4b36b9680a711a4
+    home: https://github.com/haproxytech/helm-charts/tree/main/kubernetes-ingress
+    icon: https://raw.githubusercontent.com/haproxytech/helm-charts/main/kubernetes-ingress/chart-icon.png
+    keywords:
+    - ingress
+    - haproxy
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - email: dkorunic@haproxy.com
+      name: Dinko Korunic
+    name: kubernetes-ingress
+    sources:
+    - https://github.com/haproxytech/kubernetes-ingress
+    type: application
+    urls:
+    - https://github.com/haproxytech/helm-charts/releases/download/kubernetes-ingress-1.58.2/kubernetes-ingress-1.58.2.tgz
+    version: 1.58.2
+  - annotations:
+      artifacthub.io/category: networking
       artifacthub.io/changes: '- Use Ingress Controller 3.4.2 version for base image'
       artifacthub.io/images: |
         - name: controller
@@ -7273,4 +7304,4 @@ entries:
     urls:
     - https://github.com/haproxytech/helm-charts/releases/download/kubernetes-ingress-0.2.4/kubernetes-ingress-0.2.4.tgz
     version: 0.2.4
-generated: "2026-12-02T17:28:22.498284574Z"
+generated: "2026-12-09T15:41:45.131101864Z"
