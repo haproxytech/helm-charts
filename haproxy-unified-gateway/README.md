@@ -809,9 +809,10 @@ your configuration. Setting `controller.resources` replaces the whole block,
 so a limit you set yourself always wins.
 
 The CRD and Gateway API Jobs (`crdjob.resources`, `gwapijob.resources`) and
-the HugConf cleanup Job (`hugconf.cleanup.resources`) are unset by default. They are short-lived and only install CRDs, but they run the
-same image, so set limits on them too if your policy requires every container
-to have one.
+the HugConf cleanup Job (`hugconf.cleanup.resources`) are unset by default.
+They are short-lived and only call the API server, but they run the same
+image, so set limits on them too if your policy requires every container to
+have one.
 
 ## Upgrading the chart
 
