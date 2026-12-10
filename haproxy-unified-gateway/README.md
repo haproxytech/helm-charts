@@ -751,6 +751,7 @@ helm show values haproxytech/haproxy-unified-gateway
 | `hugconf.logging.categoryLevelList` | Per-category log levels (`k8s` and `batch` at `Error`). | see `values.yaml` |
 | `hugconf.globalRef` / `hugconf.defaultsRef` | References to Global / Defaults custom resources, see [Configuring HugConf](#configuring-hugconf). | `{}` |
 | `hugconf.frontendPolicyRef` | Reference to the FrontendPolicy custom resource (`name`, optional `namespace`), see [Configuring HugConf](#configuring-hugconf). | `{}` |
+| `hugconf.cleanup.resources` | Container resources of the `pre-delete` Job that removes the HugConf. | `{}` |
 
 ### CRD and Gateway API jobs
 
@@ -807,10 +808,11 @@ with large maps or many routes have very different needs. Size the limit for
 your configuration. Setting `controller.resources` replaces the whole block,
 so a limit you set yourself always wins.
 
-The CRD and Gateway API Jobs (`crdjob.resources`, `gwapijob.resources`) are
-unset by default. They are short-lived and only install CRDs, but they run the
-same image, so set limits on them too if your policy requires every container
-to have one.
+The CRD and Gateway API Jobs (`crdjob.resources`, `gwapijob.resources`) and
+the HugConf cleanup Job (`hugconf.cleanup.resources`) are unset by default.
+They are short-lived and only call the API server, but they run the same
+image, so set limits on them too if your policy requires every container to
+have one.
 
 ## Upgrading the chart
 

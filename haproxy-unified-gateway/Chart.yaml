@@ -16,7 +16,7 @@ apiVersion: v2
 name: haproxy-unified-gateway
 description: A Helm chart for HAProxy Unified Gateway - Kubernetes Gateway API Controller
 type: application
-version: 1.4.2
+version: 1.5.0
 appVersion: 1.1.3
 kubeVersion: ">=1.26.0-0"
 keywords:
@@ -45,3 +45,4 @@ annotations:
   artifacthub.io/changes: |-
     - Grant the controller RBAC access to Frontend and FrontendPolicy CRs and FrontendPolicy status
     - Add hugconf.frontendPolicyRef to select a FrontendPolicy from the chart-managed HugConf
+    - Add hugconf.cleanup.resources to set resources on the HugConf cleanup Job

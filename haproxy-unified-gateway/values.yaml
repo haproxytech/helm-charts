@@ -388,6 +388,10 @@ hugconf:
   frontendPolicyRef: {}
   #   name: tuning
   #   namespace: haproxy-unified-gateway
+  # -- pre-delete Job that removes the HugConf on uninstall
+  cleanup:
+    # -- Resources for the HugConf cleanup job
+    resources: {}
 
 # -- CRD Job configuration
 crdjob:
