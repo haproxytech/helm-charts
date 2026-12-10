@@ -227,6 +227,25 @@ test_hugconf_cleanup() {
         log_fail "$label"
     fi
 
+    # Cleanup Job resources should be omitted by default and rendered when set
+    label="$chart: HugConf cleanup Job omits resources by default"
+    output=$(helm template test-release "$REPO_ROOT/$chart" -s templates/controller-hugconf-cleanup.yaml 2>&1)
+    if echo "$output" | grep -qE 'requests:|limits:'; then
+        log_fail "$label"
+    else
+        log_pass "$label"
+    fi
+
+    label="$chart: HugConf cleanup Job renders resources when set"
+    output=$(helm template test-release "$REPO_ROOT/$chart" -s templates/controller-hugconf-cleanup.yaml \
+        --set hugconf.cleanup.resources.requests.cpu=10m \
+        --set hugconf.cleanup.resources.limits.memory=32Mi 2>&1)
+    if echo "$output" | grep -q 'cpu: 10m' && echo "$output" | grep -q 'memory: 32Mi'; then
+        log_pass "$label"
+    else
+        log_fail "$label"
+    fi
+
     # frontendPolicyRef should be omitted by default and rendered when set
     label="$chart: HugConf omits frontendPolicyRef by default"
     output=$(helm template test-release "$REPO_ROOT/$chart" -s templates/controller-hugconf.yaml 2>&1)

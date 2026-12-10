@@ -126,5 +126,9 @@ spec:
                 404) echo "HugConf {{ .Values.hugconf.name }} already gone" ;;
                 *) echo "deleting HugConf {{ .Values.hugconf.name }} failed: HTTP $code"; cat /tmp/resp 2>/dev/null; exit 1 ;;
               esac
+          {{- with .Values.hugconf.cleanup.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
   backoffLimit: 1
 {{- end }}
