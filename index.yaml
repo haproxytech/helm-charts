@@ -4,6 +4,37 @@ entries:
   - annotations:
       artifacthub.io/category: networking
       artifacthub.io/changes: |
+        - Update base image to HAProxy 3.5.1
+      artifacthub.io/images: |
+        - name: haproxy
+          image: docker.io/haproxytech/haproxy-alpine:3.5.1
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: support
+          url: https://github.com/haproxytech/helm-charts/issues
+    apiVersion: v2
+    appVersion: 3.5.1
+    created: "2026-12-17T18:23:58.932091554Z"
+    description: A Helm chart for HAProxy on Kubernetes
+    digest: 7b3a56d062e01494d85eaf3a50d6cfb1f6ff0a046301b820bbde558a725e996d
+    home: https://github.com/haproxytech/helm-charts/tree/main/haproxy
+    icon: https://raw.githubusercontent.com/haproxytech/helm-charts/main/haproxy/chart-icon.png
+    keywords:
+    - haproxy
+    kubeVersion: '>=1.17.0-0'
+    maintainers:
+    - email: dkorunic@haproxy.com
+      name: Dinko Korunic
+    name: haproxy
+    sources:
+    - http://www.haproxy.org/
+    type: application
+    urls:
+    - https://github.com/haproxytech/helm-charts/releases/download/haproxy-1.32.1/haproxy-1.32.1.tgz
+    version: 1.32.1
+  - annotations:
+      artifacthub.io/category: networking
+      artifacthub.io/changes: |
         - Update base image to HAProxy 3.5.0
       artifacthub.io/images: |
         - name: haproxy
@@ -7343,4 +7374,4 @@ entries:
     urls:
     - https://github.com/haproxytech/helm-charts/releases/download/kubernetes-ingress-0.2.4/kubernetes-ingress-0.2.4.tgz
     version: 0.2.4
-generated: "2026-12-10T17:18:01.876808686Z"
+generated: "2026-12-17T18:23:58.932276523Z"
