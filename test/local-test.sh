@@ -654,6 +654,43 @@ test_template_rendering() {
     fi
 }
 
+# haproxy only: with namespaceOverride no resource may stay in, or point to, the
+# release namespace
+test_namespace_override() {
+    local chart="$1"
+    [ "$chart" = "haproxy" ] || return 0
+
+    local args=(-n release-ns --set namespaceOverride=override-ns)
+    local output label
+
+    label="$chart: HTTPRoute uses namespaceOverride"
+    output=$(helm template test-release "$REPO_ROOT/$chart" "${args[@]}" -s templates/httproute.yaml \
+        --set httpRoute.enabled=true 2>&1 || true)
+    if echo "$output" | grep -q '^  namespace: override-ns$'; then
+        log_pass "$label"
+    else
+        log_fail "$label"
+    fi
+
+    label="$chart: ServiceMonitor selects the namespaceOverride namespace"
+    output=$(helm template test-release "$REPO_ROOT/$chart" "${args[@]}" -s templates/servicemonitor.yaml \
+        --set serviceMonitor.enabled=true --api-versions monitoring.coreos.com/v1 2>&1 || true)
+    if echo "$output" | grep -A1 'matchNames:' | grep -q -- '- override-ns$'; then
+        log_pass "$label"
+    else
+        log_fail "$label"
+    fi
+
+    label="$chart: RoleBinding subject uses namespaceOverride"
+    output=$(helm template test-release "$REPO_ROOT/$chart" "${args[@]}" -s templates/rolebinding.yaml \
+        --kube-version 1.24.0 --set podSecurityPolicy.enabled=true 2>&1 || true)
+    if echo "$output" | grep -A2 'kind: ServiceAccount' | grep -q 'namespace: override-ns$'; then
+        log_pass "$label"
+    else
+        log_fail "$label"
+    fi
+}
+
 main() {
     local filter="${1:-}"
 
@@ -678,6 +715,7 @@ main() {
         test_auxiliary_config "$chart"
         test_loadbalancer_fields "$chart"
         test_template_rendering "$chart"
+        test_namespace_override "$chart"
         test_ci_values "$chart"
         test_ct_lint "$chart"
     done

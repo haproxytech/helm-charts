@@ -29,5 +29,5 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: {{ include "haproxy.serviceAccountName" . }}
-  namespace: {{ .Release.Namespace }}
+  namespace: {{ include "haproxy.namespace" . }}
 {{- end -}}
