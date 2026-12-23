@@ -30,7 +30,7 @@ spec:
     {{ .Values.serviceMonitor.endpoints | toYaml | nindent 4 }}
   namespaceSelector:
     matchNames:
-    - {{ .Release.Namespace }}
+    - {{ include "haproxy.namespace" . }}
   selector:
     matchLabels:
       {{- include "haproxy.selectorLabels" . | nindent 6 }}
