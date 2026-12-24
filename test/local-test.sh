@@ -691,6 +691,39 @@ test_namespace_override() {
     fi
 }
 
+# Verify the Deployment leaves the replica count to the autoscaler
+test_autoscaler_replicas() {
+    local chart="$1"
+    local tmpl="controller-deployment.yaml" prefix="controller."
+
+    if [ ! -f "$REPO_ROOT/$chart/templates/$tmpl" ]; then
+        tmpl="deployment.yaml"
+        prefix=""
+    fi
+
+    local label="$chart: Deployment sets replicas without an autoscaler"
+    local output
+    output=$(helm template test-release "$REPO_ROOT/$chart" -s "templates/$tmpl" 2>&1 || true)
+    if echo "$output" | grep -q '^  replicas: '; then
+        log_pass "$label"
+    else
+        log_fail "$label"
+    fi
+
+    local scaler
+    for scaler in autoscaling keda; do
+        label="$chart: Deployment omits replicas with ${prefix}${scaler}.enabled"
+        output=$(helm template test-release "$REPO_ROOT/$chart" -s "templates/$tmpl" \
+            --set "${prefix}${scaler}.enabled=true" \
+            --set "${prefix}keda.triggers[0].type=cpu" 2>&1 || true)
+        if echo "$output" | grep -q '^kind: Deployment$' && ! echo "$output" | grep -q '^  replicas: '; then
+            log_pass "$label"
+        else
+            log_fail "$label"
+        fi
+    done
+}
+
 main() {
     local filter="${1:-}"
 
@@ -716,6 +749,7 @@ main() {
         test_loadbalancer_fields "$chart"
         test_template_rendering "$chart"
         test_namespace_override "$chart"
+        test_autoscaler_replicas "$chart"
         test_ci_values "$chart"
         test_ct_lint "$chart"
     done
